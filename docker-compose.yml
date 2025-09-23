@@ -1,0 +1,161 @@
+version: '3.9'
+
+services:
+  # =========================
+  # PostgreSQL Database
+  # =========================
+  postgres:
+    image: postgres:15-alpine
+    container_name: axiomaprint-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-axiomaprint_web}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+    networks:
+      - axiomaprint-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # =========================
+  # Redis Cache
+  # =========================
+  redis:
+    image: redis:7-alpine
+    container_name: axiomaprint-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - axiomaprint-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # =========================
+  # Next.js Application
+  # =========================
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - NODE_ENV=production
+    container_name: axiomaprint-web
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      # Database
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-axiomaprint_web}?schema=public
+
+      # Redis
+      REDIS_URL: redis://redis:6379
+
+      # Application
+      NODE_ENV: production
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME:-Axiomaprint}
+
+      # Authentication
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:3000}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+
+      # Stripe
+      STRIPE_PUBLIC_KEY: ${STRIPE_PUBLIC_KEY}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+
+      # Laravel API
+      LARAVEL_API_URL: ${LARAVEL_API_URL:-http://laravel:8000}
+      LARAVEL_API_KEY: ${LARAVEL_API_KEY}
+      LARAVEL_API_SECRET: ${LARAVEL_API_SECRET}
+    ports:
+      - "3000:3000"
+    networks:
+      - axiomaprint-network
+    volumes:
+      - ./public:/app/public:ro
+      - ./uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "node", "healthcheck.js"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # =========================
+  # Nginx Reverse Proxy
+  # =========================
+  nginx:
+    image: nginx:alpine
+    container_name: axiomaprint-nginx
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - ./public:/usr/share/nginx/html/public:ro
+    networks:
+      - axiomaprint-network
+
+  # =========================
+  # Backup Service (Optional)
+  # =========================
+  backup:
+    image: postgres:15-alpine
+    container_name: axiomaprint-backup
+    profiles: ["backup"]
+    depends_on:
+      - postgres
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-axiomaprint_web}
+    volumes:
+      - ./backups:/backups
+      - ./scripts/backup.sh:/usr/local/bin/backup.sh:ro
+    networks:
+      - axiomaprint-network
+    command: ["sh", "-c", "chmod +x /usr/local/bin/backup.sh && crond -f"]
+
+# =========================
+# Networks
+# =========================
+networks:
+  axiomaprint-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16
+
+# =========================
+# Volumes
+# =========================
+volumes:
+  postgres-data:
+    driver: local
+  redis-data:
+    driver: local
