@@ -15,10 +15,13 @@ model User {
   id            String    @id @default(cuid())
   email         String    @unique
   name          String?
-  password      String?
+  hashedPassword String?
   emailVerified DateTime?
+  emailVerificationToken String? @unique
   image         String?
-  role          UserRole  @default(USER)
+  phone         String?
+  role          String    @default("user")
+  lastLogin     DateTime?
 
   // Relations
   tenant        Tenant?   @relation(fields: [tenantId], references: [id])
@@ -85,9 +88,13 @@ model Tenant {
   secondaryColor String  @default("#1E40AF")
 
   // Subscription
-  plan          Plan     @relation(fields: [planId], references: [id])
-  planId        String
+  plan          String   @default("trial")
+  planId        String?
   subscription  Subscription?
+
+  // Trial
+  status        String   @default("trial")
+  trialEndsAt   DateTime?
 
   // Features & Limits
   features      Json     @default("{}")
@@ -99,15 +106,13 @@ model Tenant {
   webhooks      Webhook[]
   invoices      StripeInvoice[]
 
-  // Status
-  status        TenantStatus @default(ACTIVE)
+  // Onboarding
   onboardingCompleted Boolean @default(false)
 
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
   @@index([slug])
-  @@index([status])
 }
 
 // ==================== BILLING & SUBSCRIPTIONS ====================
@@ -130,7 +135,6 @@ model Plan {
   limits        Json
 
   // Relations
-  tenants       Tenant[]
   subscriptions Subscription[]
 
   // Display

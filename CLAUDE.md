@@ -4,7 +4,18 @@ Este archivo proporciona contexto a Claude Code (claude.ai/code) cuando trabajes
 
 ## 📋 Resumen del Proyecto
 
-**Axiomaprint Web** es la plataforma corporativa y sistema de suscripciones SaaS que funciona como frontend comercial para el sistema de gestión Axiomaprint. Se conecta con el backend Laravel existente en `axiomaprint-saas`.
+**Axiomaprint Web** es la web corporativa profesional para vender y promocionar nuestro sistema de gestión empresarial Axiomaprint. Es una plataforma SaaS dirigida a autónomos y empresas que necesitan gestionar facturación, presupuestos, contabilidad y más. Funciona como frontend comercial y sistema de suscripciones que se conecta con el backend Laravel existente en `axiomaprint-saas`.
+
+### 🎯 Público Objetivo
+- **Autónomos**: Freelancers y trabajadores independientes
+- **Pequeñas empresas**: Startups y PYMEs
+- **Empresas medianas**: Que buscan centralizar su gestión
+
+### 🔥 Propuesta de Valor
+- **Todo en uno**: Facturación, presupuestos, contabilidad, inventario
+- **Fácil de usar**: Interfaz intuitiva y moderna
+- **Automatización**: Reduce tareas manuales y errores
+- **Cumplimiento legal**: Facturación electrónica y normativas
 
 ## 🏗️ Arquitectura
 
