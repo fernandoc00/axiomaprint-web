@@ -3,16 +3,11 @@ import {
   GraduationCap,
   Users,
   Calendar,
-  FileText,
   BookOpen,
   TrendingUp,
   CreditCard,
   CheckCircle,
   ArrowRight,
-  Target,
-  Clock,
-  Settings,
-  UserCheck,
   BarChart3
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -407,7 +402,7 @@ export default function EducacionPage() {
                 Empezar gratis ahora
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-green-600">
+            <Button asChild size="lg" variant="outline" className="border-gray-300 text-green-600 hover:bg-green-600 hover:text-white hover:border-green-600 transition-all duration-300 hover:shadow-lg hover:shadow-green-600/25 hover:scale-105">
               <Link href="/contacto">
                 Demo para centros educativos
               </Link>

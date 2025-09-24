@@ -3,17 +3,12 @@ import {
   Calculator,
   BarChart3,
   FileSpreadsheet,
-  TrendingUp,
   Calendar,
   Shield,
-  Clock,
   CheckCircle,
   ArrowRight,
   BookOpen,
   Euro,
-  PieChart,
-  AlertCircle,
-  Zap
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -404,7 +399,7 @@ export default function ContabilidadPage() {
                 Empezar gratis ahora
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-emerald-600">
+            <Button asChild size="lg" variant="outline" className="border-gray-300 text-emerald-600 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-600/25 hover:scale-105">
               <Link href="/contacto">
                 Hablar con un experto
               </Link>

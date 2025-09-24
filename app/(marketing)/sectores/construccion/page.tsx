@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import {
   HardHat,
-  Wrench,
   FileText,
   Calendar,
   Truck,
@@ -9,9 +8,6 @@ import {
   CheckCircle,
   ArrowRight,
   Calculator,
-  MapPin,
-  Clock,
-  Target
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -135,7 +131,7 @@ export default function ConstruccionPage() {
                     Prueba gratis 30 días <ArrowRight className="ml-2 w-4 h-4" />
                   </Link>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="border-yellow-600 text-yellow-600 hover:bg-yellow-50">
+                <Button asChild size="lg" variant="outline" className="border-gray-300 text-yellow-600 hover:bg-yellow-600 hover:text-white hover:border-yellow-600 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-600/25 hover:scale-105">
                   <Link href="/contacto">
                     Demo para constructoras
                   </Link>
@@ -362,7 +358,7 @@ export default function ConstruccionPage() {
                 Empezar prueba gratuita
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-gray-400 text-gray-300 hover:bg-gray-700">
+            <Button asChild size="lg" variant="outline" className="border-gray-300 text-yellow-600 hover:bg-yellow-600 hover:text-white hover:border-yellow-600 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-600/25 hover:scale-105">
               <Link href="/contacto">
                 Demo para constructoras
               </Link>

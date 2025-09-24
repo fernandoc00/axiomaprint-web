@@ -3,18 +3,12 @@ import {
   BarChart3,
   PieChart,
   TrendingUp,
-  Calendar,
   FileBarChart,
   Download,
-  Eye,
   CheckCircle,
   ArrowRight,
   Target,
-  Clock,
-  Settings,
-  Zap,
   Brain,
-  Filter
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -407,7 +401,7 @@ export default function InformesPage() {
                 Empezar gratis ahora
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-indigo-600">
+            <Button asChild size="lg" variant="outline" className="border-gray-300 text-indigo-600 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-600/25 hover:scale-105">
               <Link href="/contacto">
                 Ver demo interactiva
               </Link>

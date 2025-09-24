@@ -6,15 +6,9 @@ import {
   Truck,
   QrCode,
   TrendingUp,
-  Clock,
   CheckCircle,
   ArrowRight,
   Warehouse,
-  ShoppingCart,
-  Eye,
-  Zap,
-  Target,
-  Settings
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -407,7 +401,7 @@ export default function InventarioPage() {
                 Empezar gratis ahora
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-orange-600">
+            <Button asChild size="lg" variant="outline" className="border-gray-300 text-orange-600 hover:bg-orange-600 hover:text-white hover:border-orange-600 transition-all duration-300 hover:shadow-lg hover:shadow-orange-600/25 hover:scale-105">
               <Link href="/contacto">
                 Ver demo personalizada
               </Link>

@@ -3,9 +3,7 @@ import {
   CreditCard,
   Banknote,
   Clock,
-  TrendingUp,
   Shield,
-  Smartphone,
   CheckCircle,
   ArrowRight,
   Euro,
@@ -359,7 +357,7 @@ export default function PagosPage() {
                 Empezar gratis ahora
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-green-600">
+            <Button asChild size="lg" variant="outline" className="border-gray-300 text-green-600 hover:bg-green-600 hover:text-white hover:border-green-600 transition-all duration-300 hover:shadow-lg hover:shadow-green-600/25 hover:scale-105">
               <Link href="/funciones">
                 Ver todas las funciones
               </Link>

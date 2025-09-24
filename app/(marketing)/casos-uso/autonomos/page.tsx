@@ -8,11 +8,9 @@ import {
   Smartphone,
   CheckCircle,
   User,
-  Euro,
   BarChart3,
   ArrowRight,
   Mail,
-  CreditCard,
   Brain
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -348,7 +346,7 @@ export default function AutonomosPage() {
                   Empezar gratis ahora
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600 text-lg px-8 py-4">
+              <Button asChild size="lg" variant="outline" className="border-gray-300 text-blue-600 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300 hover:shadow-lg hover:shadow-blue-600/25 hover:scale-105 text-lg px-8 py-4">
                 <Link href="/contacto">
                   <Mail className="w-5 h-5 mr-2" />
                   Contactar con ventas

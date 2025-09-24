@@ -10,11 +10,6 @@ import {
   CheckCircle,
   ArrowRight,
   Target,
-  BarChart3,
-  Zap,
-  Lock,
-  Server,
-  FileText
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -435,7 +430,7 @@ export default function CorporacionesPage() {
                 Solicitar demo enterprise
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-slate-700">
+            <Button asChild size="lg" variant="outline" className="border-gray-300 text-slate-700 hover:bg-slate-700 hover:text-white hover:border-slate-700 transition-all duration-300 hover:shadow-lg hover:shadow-slate-700/25 hover:scale-105">
               <Link href="/contacto">
                 Hablar con especialista
               </Link>

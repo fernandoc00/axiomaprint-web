@@ -2,18 +2,13 @@ import { Metadata } from "next";
 import {
   UtensilsCrossed,
   Users,
-  Clock,
   CreditCard,
   BarChart3,
   Calendar,
   Package,
   CheckCircle,
   ArrowRight,
-  Target,
-  TrendingUp,
   Coffee,
-  Settings,
-  TableProperties
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -407,7 +402,7 @@ export default function HosteleriaPage() {
                 Empezar gratis ahora
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-amber-600">
+            <Button asChild size="lg" variant="outline" className="border-gray-300 text-amber-600 hover:bg-amber-600 hover:text-white hover:border-amber-600 transition-all duration-300 hover:shadow-lg hover:shadow-amber-600/25 hover:scale-105">
               <Link href="/contacto">
                 Demo para restaurantes
               </Link>

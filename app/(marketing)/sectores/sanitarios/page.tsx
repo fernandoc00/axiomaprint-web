@@ -5,15 +5,10 @@ import {
   Calendar,
   FileText,
   Shield,
-  Clock,
   Stethoscope,
   CheckCircle,
   ArrowRight,
   TrendingUp,
-  Users,
-  Database,
-  Settings,
-  AlertCircle
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -407,7 +402,7 @@ export default function SanitariosPage() {
                 Empezar gratis ahora
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600">
+            <Button asChild size="lg" variant="outline" className="border-gray-300 text-blue-600 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300 hover:shadow-lg hover:shadow-blue-600/25 hover:scale-105">
               <Link href="/contacto">
                 Demo para clínicas
               </Link>

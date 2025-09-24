@@ -4,16 +4,11 @@ import {
   Users,
   Clock,
   FileText,
-  Calculator,
-  TrendingUp,
   Calendar,
   CheckCircle,
   ArrowRight,
   Target,
   BarChart3,
-  Settings,
-  UserCheck,
-  Shield
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -407,7 +402,7 @@ export default function ServiciosProfesionalesPage() {
                 Empezar gratis ahora
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-purple-600">
+            <Button asChild size="lg" variant="outline" className="border-gray-300 text-purple-600 hover:bg-purple-600 hover:text-white hover:border-purple-600 transition-all duration-300 hover:shadow-lg hover:shadow-purple-600/25 hover:scale-105">
               <Link href="/contacto">
                 Demo para consultoras
               </Link>
